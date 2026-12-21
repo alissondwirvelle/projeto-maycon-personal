@@ -206,7 +206,7 @@ html.js body.carregado .hero .anima {
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  max-width: 240px;
+  max-width: 320px;
   min-height: 44px;
   text-decoration: none;
   text-transform: uppercase;
@@ -267,7 +267,7 @@ html.js body.carregado .hero .anima {
 .btn-topo {
   font-size: 0.875rem;
   min-height: 44px;
-  padding: 8px 16px;
+  padding: 10px 35px;
 }
 
 @media (max-width: 859px) {
