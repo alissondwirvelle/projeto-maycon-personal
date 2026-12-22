@@ -1,35 +1,91 @@
 (function () {
   var raiz = document.documentElement;
+  var topo = document.querySelector(".topo");
   var botaoMenu = document.querySelector(".menu-toggle");
   var menu = document.querySelector("#menu-principal");
+  var mobileMenu = window.matchMedia("(max-width: 859px)");
   var movimentoReduzido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   raiz.classList.add("js");
 
   if (botaoMenu && menu) {
+    var overflowAntesDoMenu = "";
+
+    function definirMenuAberto(aberto, devolverFoco) {
+      botaoMenu.setAttribute("aria-expanded", String(aberto));
+      botaoMenu.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+      menu.classList.toggle("menu-aberto", aberto);
+      if (topo) topo.classList.toggle("menu-mobile-aberto", aberto);
+
+      if (mobileMenu.matches) {
+        menu.setAttribute("aria-hidden", String(!aberto));
+        menu.inert = !aberto;
+      } else {
+        menu.removeAttribute("aria-hidden");
+        menu.inert = false;
+      }
+
+      if (aberto) {
+        overflowAntesDoMenu = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        var primeiroLink = menu.querySelector("a[href]");
+        if (primeiroLink) primeiroLink.focus();
+      } else {
+        document.body.style.overflow = overflowAntesDoMenu;
+        if (devolverFoco) botaoMenu.focus();
+      }
+    }
+
+    definirMenuAberto(false, false);
+    raiz.classList.add("menu-pronto");
+
     botaoMenu.addEventListener("click", function () {
       var aberto = botaoMenu.getAttribute("aria-expanded") === "true";
-      botaoMenu.setAttribute("aria-expanded", String(!aberto));
-      botaoMenu.setAttribute("aria-label", aberto ? "Abrir menu" : "Fechar menu");
-      menu.classList.toggle("menu-aberto", !aberto);
+      definirMenuAberto(!aberto, false);
     });
 
     menu.addEventListener("click", function (evento) {
       if (evento.target.closest("a")) {
-        botaoMenu.setAttribute("aria-expanded", "false");
-        botaoMenu.setAttribute("aria-label", "Abrir menu");
-        menu.classList.remove("menu-aberto");
+        definirMenuAberto(false, true);
       }
     });
 
     document.addEventListener("keydown", function (evento) {
+      if (botaoMenu.getAttribute("aria-expanded") !== "true") return;
+
       if (evento.key === "Escape") {
-        botaoMenu.setAttribute("aria-expanded", "false");
-        botaoMenu.setAttribute("aria-label", "Abrir menu");
-        menu.classList.remove("menu-aberto");
-        botaoMenu.focus();
+        definirMenuAberto(false, true);
+        return;
+      }
+
+      if (evento.key === "Tab") {
+        var linksDoMenu = menu.querySelectorAll("a[href]");
+        var primeiroFoco = botaoMenu;
+        var ultimoFoco = linksDoMenu[linksDoMenu.length - 1];
+
+        if (evento.shiftKey && document.activeElement === primeiroFoco) {
+          evento.preventDefault();
+          ultimoFoco.focus();
+        } else if (!evento.shiftKey && document.activeElement === ultimoFoco) {
+          evento.preventDefault();
+          primeiroFoco.focus();
+        }
       }
     });
+
+    var sincronizarMenuResponsivo = function () {
+      if (!mobileMenu.matches && botaoMenu.getAttribute("aria-expanded") === "true") {
+        definirMenuAberto(false, false);
+      } else if (!botaoMenu.getAttribute("aria-expanded") || !mobileMenu.matches) {
+        definirMenuAberto(false, false);
+      }
+    };
+
+    if (mobileMenu.addEventListener) {
+      mobileMenu.addEventListener("change", sincronizarMenuResponsivo);
+    } else {
+      mobileMenu.addListener(sincronizarMenuResponsivo);
+    }
   }
 
   var animados = document.querySelectorAll(".anima");

@@ -240,6 +240,10 @@ html.js body.carregado .hero .anima {
   color: var(--cor-marca-clara);
 }
 
+.nav-menu a.mobile-menu-cta {
+  display: none;
+}
+
 .menu-toggle {
   align-items: center;
   background: transparent;
@@ -251,13 +255,28 @@ html.js body.carregado .hero .anima {
   gap: 5px;
   height: 44px;
   justify-content: center;
+  position: relative;
   width: 44px;
+  z-index: 2;
 }
 
 .menu-toggle span {
   background: var(--texto);
   height: 2px;
+  transition: transform 0.22s ease, opacity 0.18s ease;
   width: 20px;
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .topo-acao {
@@ -271,6 +290,11 @@ html.js body.carregado .hero .anima {
 }
 
 @media (max-width: 859px) {
+  .topo.menu-mobile-aberto {
+    backdrop-filter: none;
+    z-index: 60;
+  }
+
   .topo-linha {
     flex-wrap: wrap;
     padding-bottom: 10px;
@@ -292,26 +316,64 @@ html.js body.carregado .hero .anima {
   }
 
   html.js .nav-menu {
-    background: var(--fundo-card);
-    border: 1px solid var(--borda);
-    border-radius: 10px;
-    display: none;
+    align-items: stretch;
+    background: var(--fundo);
+    bottom: 0;
+    display: flex;
     flex-direction: column;
-    left: 20px;
-    padding: 8px;
-    position: absolute;
-    right: 20px;
-    top: calc(100% - 4px);
-    z-index: 45;
+    gap: 8px;
+    justify-content: center;
+    justify-content: safe center;
+    left: 0;
+    opacity: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: max(88px, 12vh) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+    pointer-events: none;
+    position: fixed;
+    right: 0;
+    top: 0;
+    transform: translateY(-12px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    visibility: hidden;
+    z-index: 1;
+  }
+
+  html.menu-pronto.js .nav-menu {
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s linear 0.22s;
   }
 
   html.js .nav-menu.menu-aberto {
-    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 0s;
+    visibility: visible;
   }
 
   html.js .nav-menu a {
     align-self: stretch;
-    padding-inline: 12px;
+    justify-content: center;
+    min-height: 52px;
+    padding-inline: 16px;
+  }
+
+  html.js .nav-menu.menu-aberto a.mobile-menu-cta {
+    display: inline-flex;
+    margin-top: 12px;
+    min-height: 54px;
+  }
+
+  html.js .logo {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle span,
+  html.js .nav-menu {
+    transition: none;
   }
 }
 
@@ -328,6 +390,7 @@ html.js body.carregado .hero .anima {
     flex: 1;
     justify-content: center;
   }
+
 }
 
 .hero {
