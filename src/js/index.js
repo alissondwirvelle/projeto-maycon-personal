@@ -95,33 +95,55 @@
       animados[i].classList.add("visivel");
     }
     document.body.classList.add("carregado");
+    raiz.classList.add("animacoes-prontas");
     return;
   }
 
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      document.body.classList.add("carregado");
-    });
-  });
-
-  var alvos = document.querySelectorAll(".topo .anima, main .secao .anima, .rodape .anima");
+  var alvos = document.querySelectorAll("main .secao .anima, .rodape .anima");
   if (!("IntersectionObserver" in window)) {
     for (var j = 0; j < alvos.length; j++) {
       alvos[j].classList.add("visivel");
     }
-    return;
+  } else {
+    var observador = new IntersectionObserver(function (entradas, instancia) {
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("visivel");
+          instancia.unobserve(entrada.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+
+    for (var k = 0; k < alvos.length; k++) {
+      observador.observe(alvos[k]);
+    }
   }
 
-  var observador = new IntersectionObserver(function (entradas, instancia) {
-    entradas.forEach(function (entrada) {
-      if (entrada.isIntersecting) {
-        entrada.target.classList.add("visivel");
-        instancia.unobserve(entrada.target);
-      }
+  raiz.classList.add("animacoes-prontas");
+
+  var iniciarEntrada = function (reiniciar) {
+    if (reiniciar) {
+      raiz.classList.add("reiniciando-entrada");
+      document.body.classList.remove("carregado");
+      void document.body.offsetHeight;
+
+      requestAnimationFrame(function () {
+        raiz.classList.remove("reiniciando-entrada");
+        requestAnimationFrame(function () {
+          document.body.classList.add("carregado");
+        });
+      });
+      return;
+    }
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        document.body.classList.add("carregado");
+      });
     });
-  }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+  };
 
-  for (var k = 0; k < alvos.length; k++) {
-    observador.observe(alvos[k]);
-  }
+  window.addEventListener("pageshow", function (evento) {
+    iniciarEntrada(evento.persisted);
+  });
 })();

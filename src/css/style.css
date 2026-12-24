@@ -95,7 +95,7 @@ section[id] {
   outline-offset: 3px;
 }
 
-html.js .anima {
+html.animacoes-prontas .anima {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -103,28 +103,72 @@ html.js .anima {
   will-change: opacity, transform;
 }
 
-html.js .anima.visivel {
+html.animacoes-prontas .anima.visivel {
   opacity: 1;
   transform: translateY(0);
 }
 
-html.js .hero .anima {
+html.animacoes-prontas .hero .anima {
   opacity: 0;
-  transform: translateY(16px);
-  transition-duration: 0.55s;
-  transition-delay: calc(var(--i, 0) * 90ms);
+  transform: translateY(10px);
+  transition-duration: 0.58s;
+  transition-delay: calc(var(--i, 0) * 100ms);
 }
 
-html.js body.carregado .hero .anima {
+html.animacoes-prontas body.carregado .hero .anima {
   opacity: 1;
   transform: translateY(0);
+}
+
+html.animacoes-prontas .topo {
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.animacoes-prontas .topo .anima {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+html.animacoes-prontas body.carregado .topo {
+  opacity: 1;
+}
+
+html.animacoes-prontas .hero .foto-reservada {
+  transform: translateY(8px) scale(0.985);
+  transition-duration: 0.68s;
+  transition-delay: calc(var(--i, 0) * 100ms);
+}
+
+html.animacoes-prontas body.carregado .hero .foto-reservada {
+  transform: translateY(0) scale(1);
+}
+
+html.reiniciando-entrada .topo {
+  opacity: 0;
+  transition: none;
+}
+
+html.reiniciando-entrada .hero .anima {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: none;
+}
+
+html.reiniciando-entrada .hero .foto-reservada {
+  transform: translateY(8px) scale(0.985);
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-  html.js .anima,
-  html.js .hero .anima,
-  html.js body.carregado .hero .anima {
+  html.animacoes-prontas .anima,
+  html.animacoes-prontas .hero .anima,
+  html.animacoes-prontas body.carregado .hero .anima,
+  html.animacoes-prontas .topo,
+  html.animacoes-prontas body.carregado .topo,
+  html.animacoes-prontas .hero .foto-reservada,
+  html.animacoes-prontas body.carregado .hero .foto-reservada {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -234,11 +278,17 @@ html.js body.carregado .hero .anima {
   min-height: 44px;
   padding: 0 10px;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .nav-menu a:hover {
   color: var(--cor-marca-clara);
+}
+
+@media (hover: hover) {
+  .nav-menu a:not(.mobile-menu-cta):hover {
+    transform: translateY(-1px);
+  }
 }
 
 .nav-menu a.mobile-menu-cta {
@@ -683,7 +733,7 @@ html.js body.carregado .hero .anima {
 }
 
 .servicos-cta {
-  margin-top: 28px;
+  margin-top: 20px;
 }
 
 @media (prefers-reduced-motion: reduce) {
