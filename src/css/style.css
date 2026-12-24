@@ -85,6 +85,25 @@ section[id] {
   margin-top: 12px;
 }
 
+#servicos .eyebrow,
+#servicos h2,
+#servicos .secao-intro,
+#como-funciona .eyebrow,
+#como-funciona h2 {
+  text-align: center;
+}
+
+#servicos h2,
+#como-funciona h2 {
+  text-wrap: balance;
+}
+
+#servicos .eyebrow,
+#como-funciona .eyebrow,
+#servicos .secao-intro {
+  margin-inline: auto;
+}
+
 .destaque {
   color: var(--cor-marca-clara);
 }
