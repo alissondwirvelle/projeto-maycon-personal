@@ -38,6 +38,8 @@
 
     var carrosselResultados = document.querySelector("#resultados .grade-resultados");
     var indicadoresResultados = document.querySelectorAll(".indicador-resultado");
+    var setaAnterior = document.querySelector(".seta-anterior");
+    var setaProxima = document.querySelector(".seta-proxima");
     var mediaMobileResultados = window.matchMedia("(max-width: 899px)");
 
     if (carrosselResultados) {
@@ -66,6 +68,9 @@
           indicadoresResultados[indiceIndicador].classList.toggle("ativo", indicadorAtivo);
           indicadoresResultados[indiceIndicador].setAttribute("aria-pressed", String(indicadorAtivo));
         }
+
+        if (setaAnterior) setaAnterior.disabled = !mediaMobileResultados.matches || indiceAtivo === 0;
+        if (setaProxima) setaProxima.disabled = !mediaMobileResultados.matches || indiceAtivo === cartoes.length - 1;
       };
 
       var rolagemPendente = null;
@@ -89,6 +94,36 @@
           }
         });
       });
+
+      var navegarResultados = function (direcao) {
+        if (!mediaMobileResultados.matches) return;
+        var cartoes = carrosselResultados.querySelectorAll(".resultado-foto");
+        var indiceAtual = 0;
+        var distanciaMenor = Number.POSITIVE_INFINITY;
+
+        for (var indiceCartao = 0; indiceCartao < cartoes.length; indiceCartao++) {
+          var cartao = cartoes[indiceCartao];
+          var centroCartao = cartao.offsetLeft + (cartao.offsetWidth / 2);
+          var centroCarrossel = carrosselResultados.scrollLeft + (carrosselResultados.clientWidth / 2);
+          var distancia = Math.abs(centroCarrossel - centroCartao);
+          if (distancia < distanciaMenor) {
+            distanciaMenor = distancia;
+            indiceAtual = indiceCartao;
+          }
+        }
+
+        var destino = Math.max(0, Math.min(cartoes.length - 1, indiceAtual + direcao));
+        var cartaoDestino = cartoes[destino];
+        if (cartaoDestino) {
+          carrosselResultados.scrollTo({
+            left: cartaoDestino.offsetLeft - ((carrosselResultados.clientWidth - cartaoDestino.offsetWidth) / 2),
+            behavior: movimentoReduzido ? "auto" : "smooth"
+          });
+        }
+      };
+
+      if (setaAnterior) setaAnterior.addEventListener("click", function () { navegarResultados(-1); });
+      if (setaProxima) setaProxima.addEventListener("click", function () { navegarResultados(1); });
 
       if (mediaMobileResultados.addEventListener) {
         mediaMobileResultados.addEventListener("change", atualizarIndicadorResultado);
