@@ -36,6 +36,69 @@
       }
     }
 
+    var carrosselResultados = document.querySelector("#resultados .grade-resultados");
+    var indicadoresResultados = document.querySelectorAll(".indicador-resultado");
+    var mediaMobileResultados = window.matchMedia("(max-width: 899px)");
+
+    if (carrosselResultados) {
+      var atualizarIndicadorResultado = function () {
+        var cartoes = carrosselResultados.querySelectorAll(".resultado-foto");
+        var indiceAtivo = 0;
+        var distanciaMenor = Number.POSITIVE_INFINITY;
+
+        if (mediaMobileResultados.matches) {
+          var centroCarrossel = carrosselResultados.scrollLeft + (carrosselResultados.clientWidth / 2);
+
+          for (var indiceCartao = 0; indiceCartao < cartoes.length; indiceCartao++) {
+            var cartao = cartoes[indiceCartao];
+            var centroCartao = cartao.offsetLeft + (cartao.offsetWidth / 2);
+            var distancia = Math.abs(centroCarrossel - centroCartao);
+
+            if (distancia < distanciaMenor) {
+              distanciaMenor = distancia;
+              indiceAtivo = indiceCartao;
+            }
+          }
+        }
+
+        for (var indiceIndicador = 0; indiceIndicador < indicadoresResultados.length; indiceIndicador++) {
+          var indicadorAtivo = indiceIndicador === indiceAtivo;
+          indicadoresResultados[indiceIndicador].classList.toggle("ativo", indicadorAtivo);
+          indicadoresResultados[indiceIndicador].setAttribute("aria-pressed", String(indicadorAtivo));
+        }
+      };
+
+      var rolagemPendente = null;
+      carrosselResultados.addEventListener("scroll", function () {
+        if (rolagemPendente) cancelAnimationFrame(rolagemPendente);
+        rolagemPendente = requestAnimationFrame(atualizarIndicadorResultado);
+      }, { passive: true });
+
+      indicadoresResultados.forEach(function (indicador) {
+        indicador.addEventListener("click", function () {
+          if (!mediaMobileResultados.matches) return;
+          var cartoes = carrosselResultados.querySelectorAll(".resultado-foto");
+          var indice = Number(indicador.dataset.indice);
+          var cartao = cartoes[indice];
+
+          if (cartao) {
+            carrosselResultados.scrollTo({
+              left: cartao.offsetLeft - ((carrosselResultados.clientWidth - cartao.offsetWidth) / 2),
+              behavior: movimentoReduzido ? "auto" : "smooth"
+            });
+          }
+        });
+      });
+
+      if (mediaMobileResultados.addEventListener) {
+        mediaMobileResultados.addEventListener("change", atualizarIndicadorResultado);
+      } else {
+        mediaMobileResultados.addListener(atualizarIndicadorResultado);
+      }
+
+      atualizarIndicadorResultado();
+    }
+
     definirMenuAberto(false, false);
     raiz.classList.add("menu-pronto");
 
