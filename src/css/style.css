@@ -1070,6 +1070,17 @@ html.reiniciando-entrada .hero .foto-reservada {
   }
 }
 
+#depoimentos .eyebrow,
+#depoimentos h2,
+#depoimentos .secao-intro {
+  margin-inline: auto;
+  text-align: center;
+}
+
+#depoimentos .secao-intro {
+  max-width: 62ch;
+}
+
 .depoimento {
   background: var(--fundo-card);
   border: 1px solid var(--borda);
@@ -1088,6 +1099,33 @@ html.reiniciando-entrada .hero .foto-reservada {
 .depoimento blockquote p {
   color: var(--texto-suave);
   font-size: 1rem;
+}
+
+@media (max-width: 899px) {
+  #depoimentos .conteudo {
+    padding-inline: clamp(16px, 4vw, 20px);
+  }
+
+  #depoimentos h2 {
+    font-size: clamp(1.35rem, 5vw, 2rem);
+  }
+
+  #depoimentos .secao-intro {
+    font-size: clamp(0.875rem, 2.8vw, 1.0625rem);
+  }
+
+  #depoimentos .grade-depoimentos {
+    grid-template-columns: 1fr;
+  }
+
+  #depoimentos .depoimento {
+    padding: clamp(18px, 5vw, 24px);
+  }
+
+  #depoimentos .depoimento blockquote p {
+    font-size: clamp(0.875rem, 2.5vw, 0.9375rem);
+    line-height: 1.55;
+  }
 }
 
 .grade-info {
